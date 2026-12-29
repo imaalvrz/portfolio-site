@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { DemoState } from '@/demo/despacho/despacho-demo';
 import { useDespachoDemo } from '@/demo/despacho/use-despacho-demo';
 import { useServerGate } from '@/demo/use-server';
@@ -11,10 +11,27 @@ import { DemoButton, DemoPanel } from './demo-panel';
 const frames = { two: ['owner', 'technician'], one: ['both'] } as const;
 
 export function DespachoDemo({ url }: { url: string }) {
+  const gate = useServerGate();
+  const [attempt, setAttempt] = useState(0);
+  const root = useRef<HTMLDivElement>(null);
+  const focusRoot = useCallback(() => root.current?.focus({ preventScroll: true }), []);
+
   return (
-    <DemoPanel slug="despacho" gate={useServerGate()}>
-      <Frames url={url} />
-    </DemoPanel>
+    <div ref={root} tabIndex={-1}>
+      <DemoPanel slug="despacho" gate={gate}>
+        <Frames
+          // Cada intento es una demo nueva, y empieza cuando la compuerta vuelve a pasar.
+          key={attempt}
+          url={url}
+          focusRoot={focusRoot}
+          onRestart={() => {
+            focusRoot();
+            gate.restart();
+            setAttempt(attempt + 1);
+          }}
+        />
+      </DemoPanel>
+    </div>
   );
 }
 
@@ -40,36 +57,38 @@ function useStatusText(state: DemoState): string | undefined {
   }
 }
 
-function Frames({ url }: { url: string }) {
+interface FramesProps {
+  url: string;
+  focusRoot: () => void;
+  onRestart: () => void;
+}
+
+function Frames({ url, focusRoot, onRestart }: FramesProps) {
   const t = useTranslations('demo');
-  const { state, attach, start } = useDespachoDemo(url);
+  const { state, attach } = useDespachoDemo(url);
   const text = useStatusText(state);
-  const root = useRef<HTMLDivElement>(null);
   const isRecovering = state.status === 'recovering';
   const isClosed = ['failed', 'unopened', 'ended'].includes(state.status);
 
-  // Si el foco estaba en un marco que se cerró, vuelve acá y no al principio de la página.
+  // Si el foco estaba en un marco que se cerró o se tapó, queda en la demo y no en el principio de la
+  // página.
   useEffect(() => {
-    if (isClosed && document.activeElement === document.body) {
-      root.current?.focus({ preventScroll: true });
-    }
-  }, [isClosed]);
+    const { activeElement } = document;
+    const isLost = activeElement === document.body || activeElement instanceof HTMLIFrameElement;
+    if ((isClosed || isRecovering) && isLost) focusRoot();
+  }, [isClosed, isRecovering, focusRoot]);
 
   const canRetry = isClosed && !(state.status === 'failed' && state.failure.kind === 'unsupported');
 
   return (
-    <div ref={root} tabIndex={-1}>
+    <>
       <div role="status">
         {text && <p className="mt-block max-w-prose rounded-card bg-surface-raised p-4">{text}</p>}
       </div>
       {canRetry && (
         <DemoButton
           label={t(state.status === 'ended' ? 'despacho.again' : 'retry')}
-          onPress={() => {
-            // El botón desaparece: el foco se queda en la demo.
-            root.current?.focus({ preventScroll: true });
-            start();
-          }}
+          onPress={onRestart}
         />
       )}
       {(state.status === 'open' || isRecovering) && (
@@ -90,6 +109,6 @@ function Frames({ url }: { url: string }) {
           ))}
         </div>
       )}
-    </div>
+    </>
   );
 }

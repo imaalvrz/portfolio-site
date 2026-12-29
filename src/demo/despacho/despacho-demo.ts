@@ -10,6 +10,8 @@ export const GATHER_MS = 1_000;
 export const MAX_RECOVERIES = 3;
 // Si el sandbox vence con los marcos abiertos, cada app ofrece su propia entrada y se separan.
 export const ENDS_BEFORE_MS = 30_000;
+// Se mira de a tramos: un solo timer de 2 h no se entera de un cambio de hora ni de una siesta.
+export const END_CHECK_MS = 30_000;
 
 // Dos marcos (dueña y técnico) o uno con los dos usuarios.
 export type DemoMode = 'two' | 'one';
@@ -43,7 +45,7 @@ export interface DespachoDemo {
   subscribe: (listener: () => void) => () => void;
   start: (mode: DemoMode) => void;
   attach: (index: number, window: FrameWindow | null) => void;
-  // Los timers se atrasan en una computadora dormida: se llama también al volver a la página.
+  // Se llama también al volver a la página: con la pestaña oculta, los timers se atrasan.
   checkEnd: () => void;
   // Cierra todo. También es para el desmontaje.
   reset: () => void;
@@ -104,7 +106,11 @@ export function createDespachoDemo({ enter, listen, appOrigin }: Deps): Despacho
   }
 
   function checkEnd(): void {
-    if (Date.now() >= endsAt - ENDS_BEFORE_MS) close({ status: 'ended', reason: 'expired' });
+    clearTimeout(ending);
+    if (endsAt === Infinity) return;
+    const remaining = endsAt - ENDS_BEFORE_MS - Date.now();
+    if (remaining <= 0) return close({ status: 'ended', reason: 'expired' });
+    ending = setTimeout(checkEnd, Math.min(remaining, END_CHECK_MS));
   }
 
   async function requestEntry(mode: DemoMode, isRecovery: boolean): Promise<void> {
@@ -116,8 +122,6 @@ export function createDespachoDemo({ enter, listen, appOrigin }: Deps): Despacho
     if (!messages) return close({ status: 'failed', failure: { kind: 'unavailable' } });
 
     endsAt = result.endsAt;
-    clearTimeout(ending);
-    ending = setTimeout(checkEnd, endsAt - ENDS_BEFORE_MS - Date.now());
     if (!isRecovery) {
       frames = messages.map(() => ({ window: null, ready: false, pending: undefined }));
       opening = setTimeout(() => {
@@ -129,6 +133,7 @@ export function createDespachoDemo({ enter, listen, appOrigin }: Deps): Despacho
     frames.forEach((frame, index) => (frame.pending = messages[index]));
     setState({ status: 'open', mode, restarted: isRecovery && result.restarted });
     frames.forEach(deliver);
+    checkEnd();
   }
 
   function recover(): void {

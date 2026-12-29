@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   createDespachoDemo,
+  END_CHECK_MS,
   ENDS_BEFORE_MS,
   GATHER_MS,
   MAX_RECOVERIES,
@@ -161,6 +162,32 @@ describe('abrir', () => {
     expect(t.isListening()).toBe(false);
   });
 
+  it('reabrir da otros 20 s: el plazo de la demo anterior no cuenta', async () => {
+    const t = setup();
+    t.demo.start('two');
+    await pass(READY_TIMEOUT_MS - 1_000);
+    t.demo.reset();
+    t.demo.start('two');
+    await pass(READY_TIMEOUT_MS - 1_000);
+    expect(t.status()).toBe('open');
+  });
+
+  it('volver a enganchar un marco no reenvía sus sesiones', async () => {
+    const t = setup();
+    await t.open();
+    t.demo.attach(0, null);
+    t.demo.attach(0, t.windows[0]);
+    expect(t.windows[0].postMessage).toHaveBeenCalledTimes(1);
+  });
+
+  it('en la primera entrada no avisa que volvió a empezar', async () => {
+    const t = setup();
+    t.enter.mockResolvedValueOnce(t.ready(true));
+    t.demo.start('two');
+    await pass(0);
+    expect(t.demo.getState()).toEqual({ status: 'open', mode: 'two', restarted: false });
+  });
+
   it('un doble clic no pide dos entradas', async () => {
     const t = setup();
     t.demo.start('two');
@@ -200,7 +227,11 @@ describe('mensajes ajenos', () => {
     await pass(0);
     t.raw({ data: READY, origin: APP, source: null });
     t.raw({ data: READY, origin: APP, source: undefined });
+    // Si el mensaje sin ventana contara, este sería un segundo `ready` y pediría otra entrada.
+    t.demo.attach(0, t.windows[0]);
+    t.say(0);
     expect(t.status()).toBe('open');
+    expect(t.received(0)).toEqual(['Marta Quiroga 1']);
   });
 });
 
@@ -316,6 +347,42 @@ describe('terminar', () => {
     await pass(1);
     expect(t.demo.getState()).toEqual({ status: 'ended', reason: 'expired' });
     expect(t.isListening()).toBe(false);
+  });
+
+  it('un reloj que se atrasó no deja la demo abierta para siempre', async () => {
+    const t = setup();
+    await t.open();
+    vi.setSystemTime(Date.now() - 60_000);
+    await pass(TWO_HOURS + 60_000);
+    expect(t.status()).toBe('ended');
+  });
+
+  it('una computadora que durmió lo nota sola, aunque nadie avise', async () => {
+    const t = setup();
+    await t.open();
+    vi.setSystemTime(Date.now() + TWO_HOURS);
+    await pass(END_CHECK_MS);
+    expect(t.status()).toBe('ended');
+  });
+
+  it('un sandbox nuevo corre el final', async () => {
+    const t = setup();
+    await t.open();
+    await pass(TWO_HOURS / 2);
+    t.say(0, LOST);
+    await pass(GATHER_MS);
+    await pass(TWO_HOURS / 2);
+    expect(t.status()).toBe('open');
+  });
+
+  it('el final de una demo no corta la entrada siguiente', async () => {
+    const t = setup();
+    await t.open();
+    await pass(TWO_HOURS);
+    t.holdEntries();
+    t.demo.start('two');
+    t.demo.checkEnd();
+    expect(t.status()).toBe('entering');
   });
 
   it('una computadora que durmió lo nota al volver', async () => {

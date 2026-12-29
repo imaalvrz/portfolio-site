@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { SandboxEntryResponseSchema, SessionResponseSchema } from '@/api/contracts';
-import { ApiError, post } from '@/api/post';
+import { post } from '@/api/post';
 import { env } from '@/config/env';
 import {
   createTurnstileLoader,
@@ -12,6 +12,7 @@ import {
 } from '../turnstile';
 import { createDespachoDemo, type DemoMode, type DespachoDemo } from './despacho-demo';
 import { createEntry } from './entry';
+import { createSessionRequest } from './session-request';
 
 const { apiUrl, turnstileSiteKey } = env;
 const SCRIPT_URL = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
@@ -39,7 +40,7 @@ const loadTurnstile = createTurnstileLoader(
     }),
 );
 
-async function requestSession(): Promise<string> {
+async function solveTurnstile(): Promise<string> {
   if (!turnstileSiteKey) throw new Error('Falta la clave de Turnstile');
   const turnstile = await loadTurnstile();
   // Fuera de React: el desafío queda por encima de los marcos y termina aunque se cambie de página.
@@ -47,17 +48,7 @@ async function requestSession(): Promise<string> {
   container.className = 'fixed right-4 bottom-4 z-10';
   document.body.append(container);
   try {
-    const turnstileToken = await solveChallenge(turnstile, container, turnstileSiteKey);
-    const { token } = await post(`${apiUrl}/core/session`, SessionResponseSchema, {
-      body: { turnstileToken },
-    });
-    return token;
-  } catch (error) {
-    // Acá un 401 es que la API rechazó el token de Turnstile, no una sesión vencida.
-    if (error instanceof ApiError && error.failure.kind === 'unauthorized') {
-      throw new TurnstileError('rejected');
-    }
-    throw error;
+    return await solveChallenge(turnstile, container, turnstileSiteKey);
   } finally {
     container.remove();
   }
@@ -65,7 +56,11 @@ async function requestSession(): Promise<string> {
 
 // Una por pestaña: volver a la página dentro de los 30 minutos recupera el mismo sandbox.
 const entry = createEntry({
-  requestSession,
+  requestSession: createSessionRequest({
+    solveTurnstile,
+    createSession: (turnstileToken) =>
+      post(`${apiUrl}/core/session`, SessionResponseSchema, { body: { turnstileToken } }),
+  }),
   requestSandbox: (token) =>
     post(`${apiUrl}/despacho/sandbox`, SandboxEntryResponseSchema, { token }),
 });
@@ -94,5 +89,5 @@ export function useDespachoDemo(url: string) {
     };
   }, [demo]);
 
-  return { state, attach: demo.attach, start: () => demo.start(currentMode()) };
+  return { state, attach: demo.attach };
 }

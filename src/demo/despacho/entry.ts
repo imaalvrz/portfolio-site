@@ -109,7 +109,8 @@ export function createEntry({ requestSession, requestSandbox }: Deps): Entry {
     // muertas. `run` nunca rechaza.
     enter() {
       const result = last.then(run);
-      last = result;
+      // Sin la respuesta: guardarla dejaría los refresh en memoria.
+      last = result.then(() => undefined);
       return result;
     },
   };

@@ -39,6 +39,22 @@ describe('entrada', () => {
     expect(result.endsAt - Date.now()).toBe(120 * MINUTE);
   });
 
+  it('lo que tardan el desafío y la API se descuenta de los plazos', async () => {
+    const { entry, requestSession, requestSandbox } = setup();
+    const after = <T>(ms: number, value: T) =>
+      new Promise<T>((resolve) => setTimeout(() => resolve(value), ms));
+    requestSession.mockImplementationOnce(() => after(MINUTE, 'demo-lento'));
+    requestSandbox.mockImplementationOnce(() => after(10_000, entryResponse(1)));
+    const entering = entry.enter();
+    await pass(MINUTE + 10_000);
+    const result = await entering;
+    if (result.status !== 'ready') throw new Error('no entró');
+    expect(result.endsAt).toBe(START.getTime() + 121 * MINUTE);
+    vi.setSystemTime(START.getTime() + TOKEN_USABLE_MS);
+    await entry.enter();
+    expect(requestSession).toHaveBeenCalledTimes(2);
+  });
+
   it('dentro de los 29 minutos reusa el token: es el mismo sandbox', async () => {
     const { entry, requestSession, requestSandbox } = setup();
     await entry.enter();
