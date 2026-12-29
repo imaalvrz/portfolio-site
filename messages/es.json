@@ -1,0 +1,22 @@
+{
+  "site": {
+    "name": "Imanol Alvarez",
+    "title": "React Native Developer · apps mobile con IA y backend propio",
+    "description": "Portfolio de Imanol Alvarez: dos apps mobile con IA y backend propio, con demo en vivo.",
+    "otherLanguage": "English"
+  },
+  "projects": {
+    "guia": {
+      "name": "Guía",
+      "summary": "Guía de viaje que responde con fuentes: cada afirmación lleva una cita que se puede abrir."
+    },
+    "despacho": {
+      "name": "Despacho",
+      "summary": "Agente para un servicio técnico: propone turnos y presupuestos, y el dueño los aprueba desde el celular."
+    }
+  },
+  "notFound": {
+    "title": "Esta página no existe",
+    "home": "Volver al inicio"
+  }
+}
