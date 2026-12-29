@@ -2,9 +2,14 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getLocale, getTranslations } from 'next-intl/server';
 import type { ComponentType } from 'react';
+import { env } from '@/config/env';
 import { isPublished, publishedSlugs } from '@/content/projects';
 import { alternates } from '@/seo/pages';
+import { ApiDocsLink } from '@/ui/api-docs-link';
+import { GuiaDemo } from '@/ui/guia-demo';
+import { ProjectVideo } from '@/ui/project-video';
 
+const { apiUrl, guiaUrl } = env;
 const tldrKeys = ['problem', 'solution', 'proof'] as const;
 
 interface Props {
@@ -46,9 +51,23 @@ export default async function ProjectPage({ params }: Props) {
       <h2 id="demo" className="mt-section text-heading font-semibold">
         {t('demo.title')}
       </h2>
-      <p className="mt-block">{t('demo.unavailable')}</p>
+      {guiaUrl && apiUrl && slug === 'guia' ? (
+        <>
+          <GuiaDemo url={guiaUrl} />
+          <p className="mt-block">
+            <a href={guiaUrl} target="_blank" rel="noopener" className="underline">
+              {t('demo.newTab')}
+            </a>
+          </p>
+          <p className="mt-2 text-small text-ink-muted">{t('demo.quota')}</p>
+        </>
+      ) : (
+        <p className="mt-block">{t('demo.unavailable')}</p>
+      )}
+      <ProjectVideo slug={slug} />
       <CaseStudy />
       <h2 className="mt-section text-heading font-semibold">{t('project.links')}</h2>
+      {apiUrl && <ApiDocsLink apiUrl={apiUrl} />}
       <p className="mt-block">{t('project.code')}</p>
     </article>
   );

@@ -27,7 +27,7 @@ export default async function LocaleLayout({ children }: { children: ReactNode }
   return (
     <html lang={locale}>
       <body className="font-sans text-body">
-        <NextIntlClientProvider messages={null}>
+        <NextIntlClientProvider>
           <header className="mx-auto flex max-w-page items-center justify-between px-4 py-4">
             <Link href="/" className="font-semibold">
               {t('name')}
