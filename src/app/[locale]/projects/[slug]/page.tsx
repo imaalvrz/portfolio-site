@@ -6,10 +6,16 @@ import { env } from '@/config/env';
 import { isPublished, publishedSlugs } from '@/content/projects';
 import { alternates } from '@/seo/pages';
 import { ApiDocsLink } from '@/ui/api-docs-link';
+import { DespachoDemo } from '@/ui/despacho-demo';
 import { GuiaDemo } from '@/ui/guia-demo';
 import { ProjectVideo } from '@/ui/project-video';
 
-const { apiUrl, guiaUrl } = env;
+const { apiUrl, guiaUrl, despachoUrl, turnstileSiteKey } = env;
+const demoUrls = {
+  guia: apiUrl && guiaUrl,
+  // La entrada de Despacho la hace el sitio, con su propio Turnstile.
+  despacho: apiUrl && turnstileSiteKey && despachoUrl,
+};
 const tldrKeys = ['problem', 'solution', 'proof'] as const;
 
 interface Props {
@@ -38,8 +44,10 @@ export default async function ProjectPage({ params }: Props) {
   const { default: CaseStudy } = (await import(`@/content/${slug}/${await getLocale()}.mdx`)) as {
     default: ComponentType;
   };
+  const demoUrl = demoUrls[slug];
   return (
-    <article className="max-w-prose">
+    // Los dos marcos de Despacho necesitan más ancho que el texto.
+    <article className="*:max-w-prose">
       <h1 className="text-title font-semibold">{t(`projects.${slug}.name`)}</h1>
       <ul className="mt-block">
         {tldrKeys.map((key) => (
@@ -51,11 +59,14 @@ export default async function ProjectPage({ params }: Props) {
       <h2 id="demo" className="mt-section text-heading font-semibold">
         {t('demo.title')}
       </h2>
-      {guiaUrl && apiUrl && slug === 'guia' ? (
+      {demoUrl ? (
         <>
-          <GuiaDemo url={guiaUrl} />
+          <div className="max-w-none!">
+            {slug === 'guia' ? <GuiaDemo url={demoUrl} /> : <DespachoDemo url={demoUrl} />}
+          </div>
+          {slug === 'despacho' && <p className="mt-block">{t('demo.despacho.hint')}</p>}
           <p className="mt-block">
-            <a href={guiaUrl} target="_blank" rel="noopener" className="underline">
+            <a href={demoUrl} target="_blank" rel="noopener" className="underline">
               {t('demo.newTab')}
             </a>
           </p>

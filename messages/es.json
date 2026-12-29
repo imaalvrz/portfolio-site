@@ -94,6 +94,32 @@
       "awake": "La demo está lista.",
       "down": "La demo no está disponible en este momento.",
       "offline": "No tenés conexión. Cuando vuelva, seguimos solos."
+    },
+    "despacho": {
+      "entering": "Verificando y armando tu negocio de prueba…",
+      "recovering": "Recuperando la sesión de la demo…",
+      "restarted": "La demo volvió a empezar: pasó media hora y tu negocio de prueba es uno nuevo.",
+      "unopened": "La app no terminó de abrir. Podés reintentar o abrirla en otra pestaña.",
+      "again": "Empezar de nuevo",
+      "ended": {
+        "expired": "Pasaron las 2 horas que dura la demo.",
+        "interrupted": "La demo se interrumpió varias veces seguidas."
+      },
+      "failure": {
+        "full": "Hay demasiadas demos abiertas en este momento. {minutes, plural, =0 {Probá más tarde.} one {Se libera un lugar en # minuto.} other {Se libera un lugar en # minutos.}}",
+        "rate-limited": "Hubo muchos intentos seguidos. {minutes, plural, =0 {Esperá un momento y reintentá.} one {Reintentá en # minuto.} other {Reintentá en # minutos.}}",
+        "busy": "El servidor está ocupado. Reintentá en unos segundos.",
+        "verification": "No pudimos comprobar que no sos un robot. Reintentá.",
+        "unsupported": "Este navegador no puede completar la verificación. Probá con otro.",
+        "unavailable": "La demo no está disponible en este momento."
+      },
+      "frame": {
+        "owner": "Dueña",
+        "technician": "Técnico",
+        "both": "Dueña y técnico"
+      },
+      "frameTitle": "Demo de Despacho: {who}",
+      "hint": "La dueña y el técnico comparten el mismo negocio: lo que aprobás en un lado aparece en el otro. En una pantalla angosta hay una sola app, con selector de usuario."
     }
   },
   "project": {

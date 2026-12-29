@@ -94,6 +94,32 @@
       "awake": "The demo is ready.",
       "down": "The demo is not available right now.",
       "offline": "You are offline. We will pick up on our own once you are back."
+    },
+    "despacho": {
+      "entering": "Verifying and setting up your test business…",
+      "recovering": "Restoring the demo session…",
+      "restarted": "The demo started over: half an hour went by and your test business is a new one.",
+      "unopened": "The app did not finish opening. You can try again or open it in another tab.",
+      "again": "Start over",
+      "ended": {
+        "expired": "The demo lasts 2 hours, and they are up.",
+        "interrupted": "The demo was interrupted several times in a row."
+      },
+      "failure": {
+        "full": "Too many demos are open right now. {minutes, plural, =0 {Try again later.} one {A spot frees up in # minute.} other {A spot frees up in # minutes.}}",
+        "rate-limited": "Too many attempts in a row. {minutes, plural, =0 {Wait a moment and try again.} one {Try again in # minute.} other {Try again in # minutes.}}",
+        "busy": "The server is busy. Try again in a few seconds.",
+        "verification": "We could not verify that you are human. Try again.",
+        "unsupported": "This browser cannot complete the verification. Try another one.",
+        "unavailable": "The demo is not available right now."
+      },
+      "frame": {
+        "owner": "Owner",
+        "technician": "Technician",
+        "both": "Owner and technician"
+      },
+      "frameTitle": "Despacho demo: {who}",
+      "hint": "The owner and the technician share the same business: what you approve on one side shows up on the other. On a narrow screen there is a single app with a user switcher. The app, its data and the agent are in Spanish."
     }
   },
   "project": {

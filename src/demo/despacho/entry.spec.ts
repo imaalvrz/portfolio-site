@@ -12,7 +12,9 @@ function setup() {
   let tokens = 0;
   let rounds = 0;
   const requestSession = vi.fn(() => Promise.resolve(`demo-${++tokens}`));
-  const requestSandbox = vi.fn((_token: string) => Promise.resolve(entryResponse(++rounds)));
+  const requestSandbox = vi.fn<(token: string) => Promise<SandboxEntryResponse>>(() =>
+    Promise.resolve(entryResponse(++rounds)),
+  );
   return { requestSession, requestSandbox, entry: createEntry({ requestSession, requestSandbox }) };
 }
 const fail = (failure: ApiFailure) => Promise.reject(new ApiError(failure));
