@@ -1,7 +1,7 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 import type { ProjectSlug } from '@/content/projects';
 import type { useServerGate } from '@/demo/use-server';
 import { ProjectVideo } from './project-video';
@@ -30,22 +30,29 @@ export function DemoPanel({ slug, gate, children }: Props) {
   const t = useTranslations('demo');
   const { state, start, enter } = gate;
   const panel = useRef<HTMLDivElement>(null);
-  const started = state !== 'idle';
 
   // El botón que se tocó desaparece: sin esto, el foco del teclado vuelve al principio de la página.
-  useEffect(() => {
-    if (started) panel.current?.focus();
-  }, [started]);
+  // El panel sigue montado al abrir la demo, así que el foco queda justo antes y nadie lo roba.
+  const press = (action: () => void) => {
+    panel.current?.focus({ preventScroll: true });
+    action();
+  };
 
-  if (state === 'passed') return children;
+  if (state === 'passed') {
+    return (
+      <div ref={panel} tabIndex={-1}>
+        {children}
+      </div>
+    );
+  }
   return (
     <div ref={panel} tabIndex={-1} className="mt-block rounded-card bg-surface-raised p-4">
       <div role="status">
         <p>{t(`gate.${state}`)}</p>
       </div>
-      {state === 'idle' && <DemoButton label={t('start')} onPress={start} />}
-      {state === 'awake' && <DemoButton label={t('enter')} onPress={enter} />}
-      {state === 'down' && <DemoButton label={t('retry')} onPress={start} />}
+      {state === 'idle' && <DemoButton label={t('start')} onPress={() => press(start)} />}
+      {state === 'awake' && <DemoButton label={t('enter')} onPress={() => press(enter)} />}
+      {state === 'down' && <DemoButton label={t('retry')} onPress={() => press(start)} />}
       {(state === 'waking' || state === 'awake' || state === 'down' || state === 'offline') && (
         <ProjectVideo slug={slug} autoPlay={state === 'waking'} />
       )}

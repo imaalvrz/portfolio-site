@@ -7,12 +7,16 @@ import { useServerState } from '@/demo/use-server';
 export function ApiDocsLink({ apiUrl }: { apiUrl: string }) {
   const t = useTranslations('project.docs');
   const state = useServerState();
-  if (state !== 'ready') {
-    return <p className="mt-block">{t(state === 'unresponsive' ? 'down' : 'waking')}</p>;
-  }
-  return (
+  const link = (
     <a href={`${apiUrl}/docs`} className="mt-block inline-flex min-h-touch items-center underline">
       {t('ready')}
     </a>
+  );
+  if (state === 'ready') return link;
+  return (
+    <>
+      <p className="mt-block">{t(state === 'unresponsive' ? 'down' : 'waking')}</p>
+      <noscript>{link}</noscript>
+    </>
   );
 }

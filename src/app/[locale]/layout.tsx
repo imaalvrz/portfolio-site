@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
-import { getLocale, getTranslations } from 'next-intl/server';
+import { getLocale, getMessages, getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { env } from '@/config/env';
 import { Link } from '@/i18n/navigation';
@@ -24,10 +24,12 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function LocaleLayout({ children }: { children: ReactNode }) {
   const locale = await getLocale();
   const t = await getTranslations('site');
+  // Al navegador va solo lo que usan los componentes de cliente.
+  const { demo, project, projects } = await getMessages();
   return (
     <html lang={locale}>
       <body className="font-sans text-body">
-        <NextIntlClientProvider>
+        <NextIntlClientProvider messages={{ demo, project, projects }}>
           <header className="mx-auto flex max-w-page items-center justify-between px-4 py-4">
             <Link href="/" className="font-semibold">
               {t('name')}

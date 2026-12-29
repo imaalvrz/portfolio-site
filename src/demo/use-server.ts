@@ -5,6 +5,7 @@ import { fetchHealth } from '@/api/health';
 import { env } from '@/config/env';
 import { createServerGate, type GateState, type ServerGate } from './server-gate';
 import { createServerMonitor, type ServerState } from './server-monitor';
+import { createServerWatch } from './server-watch';
 
 const { apiUrl } = env;
 
@@ -12,35 +13,35 @@ const { apiUrl } = env;
 const monitor = createServerMonitor((signal) =>
   apiUrl ? fetchHealth(apiUrl, signal) : Promise.reject(new Error('Falta la URL de la API')),
 );
+const { watch } = createServerWatch(monitor, {
+  isVisible: () => !document.hidden,
+  isOnline: () => navigator.onLine,
+  listen(onChange) {
+    document.addEventListener('visibilitychange', onChange);
+    window.addEventListener('online', onChange);
+    window.addEventListener('offline', onChange);
+    return () => {
+      document.removeEventListener('visibilitychange', onChange);
+      window.removeEventListener('online', onChange);
+      window.removeEventListener('offline', onChange);
+    };
+  },
+});
 
 export function useServerState(): ServerState {
+  useEffect(() => watch(), []);
   return useSyncExternalStore(monitor.subscribe, monitor.getState, () => 'unknown');
 }
 
-// Despierta la API mientras se lee la página. Oculta y sin nadie esperando, no hace pedidos.
 export function useServerGate(): { state: GateState } & Pick<ServerGate, 'start' | 'enter'> {
   const [gate] = useState(() => createServerGate(monitor));
   const state = useSyncExternalStore(gate.subscribe, gate.getState, () => 'idle' as const);
 
   useEffect(() => {
-    const isWaiting = () => ['preparing', 'waking', 'offline'].includes(gate.getState());
-    const onVisibility = () => {
-      if (isWaiting()) return;
-      if (document.hidden) monitor.stop();
-      else if (monitor.getState() === 'unknown') monitor.check();
-    };
-    const onNetwork = () => monitor.setOnline(navigator.onLine);
-    onNetwork();
-    onVisibility();
-    document.addEventListener('visibilitychange', onVisibility);
-    window.addEventListener('online', onNetwork);
-    window.addEventListener('offline', onNetwork);
+    const unwatch = watch(() => ['preparing', 'waking', 'offline'].includes(gate.getState()));
     return () => {
-      document.removeEventListener('visibilitychange', onVisibility);
-      window.removeEventListener('online', onNetwork);
-      window.removeEventListener('offline', onNetwork);
       gate.reset();
-      monitor.stop();
+      unwatch();
     };
   }, [gate]);
 

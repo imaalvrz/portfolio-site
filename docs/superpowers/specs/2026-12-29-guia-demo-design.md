@@ -22,6 +22,8 @@ Descartado: cargar el marco de una y que la app muestre su propia espera. Gasta 
 
 Un 502 o 503 suelto cuenta como espera: Render también los da al despertar.
 
+**Al grabar el video** faltan su descripción en texto y decidir cómo no mostrarlo dos veces: hoy lo pondrían la página y el panel de espera.
+
 ## Tareas
 | Tarea | Test | Modelo · esfuerzo · por qué |
 | --- | --- | --- |

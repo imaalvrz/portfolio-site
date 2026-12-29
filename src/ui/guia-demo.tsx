@@ -10,7 +10,7 @@ export function GuiaDemo({ url }: { url: string }) {
   const gate = useServerGate();
   return (
     <DemoPanel slug="guia" gate={gate}>
-      <AppFrame url={url} title={t('frame.guia')} autoFocus />
+      <AppFrame url={url} title={t('frame.guia')} />
     </DemoPanel>
   );
 }
