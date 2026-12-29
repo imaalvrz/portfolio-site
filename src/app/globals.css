@@ -1,0 +1,45 @@
+@import 'tailwindcss';
+
+/* Tokens provisorios y neutros: los reemplaza el handoff del diseño. Los nombres dicen la función y
+   quedan. Sin la paleta de fábrica: un color que no está acá no existe. */
+@theme {
+  --*: initial;
+
+  --spacing: 4px;
+  --spacing-block: 16px;
+  --spacing-section: 48px;
+  --spacing-touch: 48px;
+
+  --font-sans: system-ui, sans-serif;
+  --font-weight-semibold: 600;
+  --text-small: 0.875rem;
+  --text-body: 1rem;
+  --text-heading: 1.5rem;
+  --text-title: 2.25rem;
+
+  --container-page: 1080px;
+  --container-prose: 680px;
+  --breakpoint-md: 780px;
+  --radius-card: 8px;
+
+  --color-surface: #ffffff;
+  --color-surface-raised: #f4f4f4;
+  --color-ink: #1a1a1a;
+  --color-ink-muted: #595959;
+  --color-line: #767676;
+  --color-action: #1a1a1a;
+  --color-on-action: #ffffff;
+}
+
+@layer base {
+  body {
+    background: var(--color-surface);
+    color: var(--color-ink);
+    line-height: 1.6;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}

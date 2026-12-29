@@ -1,0 +1,5 @@
+# Compilan un binario que ya llega por optionalDependencies: no hace falta su script.
+allowBuilds:
+  '@parcel/watcher': false
+  '@swc/core': false
+engineStrict: true
