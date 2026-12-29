@@ -2,21 +2,84 @@
   "site": {
     "name": "Imanol Alvarez",
     "title": "React Native Developer · apps mobile con IA y backend propio",
-    "description": "Portfolio de Imanol Alvarez: dos apps mobile con IA y backend propio, con demo en vivo.",
+    "description": "Portfolio de Imanol Alvarez: apps mobile con IA y backend propio, con demo en vivo.",
     "otherLanguage": "English"
   },
   "projects": {
     "guia": {
       "name": "Guía",
-      "summary": "Guía de viaje que responde con fuentes: cada afirmación lleva una cita que se puede abrir."
+      "summary": "Guía de viaje que responde con fuentes: cada afirmación lleva una cita que se puede abrir.",
+      "tags": {
+        "first": "RAG con evals",
+        "second": "Mapa en Android y web",
+        "third": "Guía sin conexión"
+      },
+      "tldr": {
+        "problem": "Planificar un viaje es leer guías largas y foros que se contradicen.",
+        "solution": "Guía responde sobre una ciudad con citas a la sección exacta de Wikivoyage, y las muestra en un mapa.",
+        "proof": "Si la guía no cubre la pregunta, está hecha para decirlo en vez de inventar."
+      }
     },
     "despacho": {
       "name": "Despacho",
-      "summary": "Agente para un servicio técnico: propone turnos y presupuestos, y el dueño los aprueba desde el celular."
+      "summary": "Agente para un servicio técnico: propone turnos y presupuestos, y el dueño los aprueba desde el celular.",
+      "tags": {
+        "first": "Agente con aprobación humana",
+        "second": "Tiempo real entre dos roles",
+        "third": "Gestos y UI optimista"
+      },
+      "tldr": {
+        "problem": "Un servicio técnico chico maneja turnos y presupuestos por WhatsApp y una planilla.",
+        "solution": "El dueño le escribe al agente, que solo propone; nada se guarda sin su aprobación.",
+        "proof": "Cuando aprueba, el técnico ve el turno en su pantalla sin recargar."
+      }
     }
   },
   "notFound": {
     "title": "Esta página no existe",
     "home": "Volver al inicio"
+  },
+  "home": {
+    "pitch": "Hago la app, la IA y el backend. Podés probarlo en vivo, sin instalar nada.",
+    "demo": "Ver demo",
+    "projects": "Proyectos",
+    "inDevelopment": "En desarrollo",
+    "stack": "Stack",
+    "metrics": "Cifras medidas"
+  },
+  "stack": {
+    "mobile": {
+      "name": "Mobile",
+      "items": "React Native, Expo, TypeScript, Reanimated, MapLibre, Zustand"
+    },
+    "ai": {
+      "name": "IA",
+      "items": "RAG con pgvector, tool calling, MCP, evals, AI SDK, Langfuse"
+    },
+    "backend": {
+      "name": "Backend",
+      "items": "NestJS, PostgreSQL, Drizzle, Redis, BullMQ, WebSockets, Docker"
+    }
+  },
+  "contact": {
+    "title": "Contacto"
+  },
+  "cv": {
+    "title": "CV",
+    "download": {
+      "es": "CV en español (PDF)",
+      "en": "CV en inglés (PDF)"
+    }
+  },
+  "metrics": {
+    "run": "Medido el {date}, commit {commits}"
+  },
+  "demo": {
+    "title": "Demo en vivo",
+    "unavailable": "La demo todavía no está publicada."
+  },
+  "project": {
+    "links": "Más",
+    "code": "El código es privado: lo muestro en la entrevista."
   }
 }

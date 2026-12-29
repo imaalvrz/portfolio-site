@@ -2,21 +2,84 @@
   "site": {
     "name": "Imanol Alvarez",
     "title": "React Native Developer · mobile apps with AI and their own backend",
-    "description": "Imanol Alvarez's portfolio: two mobile apps with AI and their own backend, with live demos.",
+    "description": "Imanol Alvarez's portfolio: mobile apps with AI and their own backend, with a live demo.",
     "otherLanguage": "Español"
   },
   "projects": {
     "guia": {
       "name": "Guía",
-      "summary": "A travel guide that answers with sources: every claim carries a citation you can open."
+      "summary": "A travel guide that answers with sources: every claim carries a citation you can open.",
+      "tags": {
+        "first": "RAG with evals",
+        "second": "Map on Android and web",
+        "third": "Offline guide"
+      },
+      "tldr": {
+        "problem": "Planning a trip means reading long guides and forums that contradict each other.",
+        "solution": "Guía answers questions about a city with citations to the exact Wikivoyage section, and shows them on a map.",
+        "proof": "If the guide does not cover the question, it is built to say so instead of making something up."
+      }
     },
     "despacho": {
       "name": "Despacho",
-      "summary": "An agent for a repair service: it proposes appointments and quotes, and the owner approves them from a phone."
+      "summary": "An agent for a repair service: it proposes appointments and quotes, and the owner approves them from a phone.",
+      "tags": {
+        "first": "Human-approved agent",
+        "second": "Real time across two roles",
+        "third": "Gestures and optimistic UI"
+      },
+      "tldr": {
+        "problem": "A small repair service runs its appointments and quotes on WhatsApp and a spreadsheet.",
+        "solution": "The owner writes to the agent, which can only propose; nothing is saved without their approval.",
+        "proof": "Once approved, the technician sees the appointment on their screen without reloading."
+      }
     }
   },
   "notFound": {
     "title": "This page does not exist",
     "home": "Back to home"
+  },
+  "home": {
+    "pitch": "I build the app, the AI and the backend. Try it live, with nothing to install.",
+    "demo": "View demo",
+    "projects": "Projects",
+    "inDevelopment": "In development",
+    "stack": "Stack",
+    "metrics": "Measured results"
+  },
+  "stack": {
+    "mobile": {
+      "name": "Mobile",
+      "items": "React Native, Expo, TypeScript, Reanimated, MapLibre, Zustand"
+    },
+    "ai": {
+      "name": "AI",
+      "items": "RAG with pgvector, tool calling, MCP, evals, AI SDK, Langfuse"
+    },
+    "backend": {
+      "name": "Backend",
+      "items": "NestJS, PostgreSQL, Drizzle, Redis, BullMQ, WebSockets, Docker"
+    }
+  },
+  "contact": {
+    "title": "Contact"
+  },
+  "cv": {
+    "title": "CV",
+    "download": {
+      "es": "CV in Spanish (PDF)",
+      "en": "CV in English (PDF)"
+    }
+  },
+  "metrics": {
+    "run": "Measured on {date}, commit {commits}"
+  },
+  "demo": {
+    "title": "Live demo",
+    "unavailable": "The demo is not published yet."
+  },
+  "project": {
+    "links": "More",
+    "code": "The code is private: I walk through it in the interview."
   }
 }
