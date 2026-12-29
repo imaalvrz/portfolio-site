@@ -29,3 +29,9 @@ export const env: Env = EnvSchema.parse({
   despachoUrl: process.env.NEXT_PUBLIC_DESPACHO_URL,
   turnstileSiteKey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
 });
+
+// Sin estas dos, la publicación saldría con enlaces a localhost y la API bloqueada por la CSP.
+export function assertDeployable(env: Env): void {
+  if (!env.siteUrl) throw new Error('Falta NEXT_PUBLIC_SITE_URL');
+  if (!env.apiUrl) throw new Error('Falta NEXT_PUBLIC_API_URL');
+}

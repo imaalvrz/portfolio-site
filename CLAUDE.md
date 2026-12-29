@@ -1,7 +1,7 @@
 # portfolio-site
 
 Sitio portfolio: Next.js (App Router, todo estático), next-intl (es/en), MDX y Tailwind 4.
-El plan es `docs/plans/sitio.md` del repo privado `portfolio-core`; sus decisiones están cerradas.
+El plan es privado y sus decisiones están cerradas; cada paso tiene su spec en `docs/superpowers/specs/`.
 
 ## Comandos
 - `pnpm dev` (puerto 3001: la API local ocupa el 3000) · `pnpm build` · `pnpm start`

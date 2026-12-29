@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { EnvSchema } from './env';
+import { assertDeployable, EnvSchema } from './env';
 import { contentSecurityPolicy } from './security-headers';
 
 describe('EnvSchema', () => {
@@ -12,6 +12,16 @@ describe('EnvSchema', () => {
 
   it('rechaza una URL que no es http', () => {
     expect(EnvSchema.safeParse({ apiUrl: 'javascript:alert(1)' }).success).toBe(false);
+  });
+});
+
+describe('assertDeployable', () => {
+  it('no deja publicar sin la URL del sitio o la de la API', () => {
+    const siteUrl = 'https://sitio.test';
+    const apiUrl = 'https://api.test';
+    expect(() => assertDeployable({ apiUrl })).toThrow('NEXT_PUBLIC_SITE_URL');
+    expect(() => assertDeployable({ siteUrl })).toThrow('NEXT_PUBLIC_API_URL');
+    expect(() => assertDeployable({ siteUrl, apiUrl })).not.toThrow();
   });
 });
 

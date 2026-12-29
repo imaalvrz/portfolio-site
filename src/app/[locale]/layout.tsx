@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { env } from '@/config/env';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
+import { LanguageLink } from '@/ui/language-link';
 import '../globals.css';
 
 export function generateStaticParams() {
@@ -31,9 +32,7 @@ export default async function LocaleLayout({ children }: { children: ReactNode }
             <Link href="/" className="font-semibold">
               {t('name')}
             </Link>
-            <Link href="/" locale={locale === 'es' ? 'en' : 'es'} className="underline">
-              {t('otherLanguage')}
-            </Link>
+            <LanguageLink label={t('otherLanguage')} />
           </header>
           <main className="mx-auto max-w-page px-4 pb-section">{children}</main>
         </NextIntlClientProvider>
