@@ -7,6 +7,7 @@ import { routing } from '@/i18n/routing';
 import { alternates } from '@/seo/pages';
 
 export async function generateMetadata(): Promise<Metadata> {
+  if (!hasCv) return {};
   const t = await getTranslations('cv');
   return { title: t('title'), alternates: alternates(await getLocale(), '/cv') };
 }

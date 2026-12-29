@@ -2,7 +2,7 @@
   "site": {
     "name": "Imanol Alvarez",
     "title": "React Native Developer · apps mobile con IA y backend propio",
-    "description": "Portfolio de Imanol Alvarez: apps mobile con IA y backend propio, con demo en vivo.",
+    "description": "Portfolio de Imanol Alvarez: apps mobile con IA y backend propio.",
     "otherLanguage": "English"
   },
   "projects": {
@@ -40,12 +40,13 @@
     "home": "Volver al inicio"
   },
   "home": {
-    "pitch": "Hago la app, la IA y el backend. Podés probarlo en vivo, sin instalar nada.",
+    "pitch": "Hago la app, la IA y el backend.",
     "demo": "Ver demo",
     "projects": "Proyectos",
     "inDevelopment": "En desarrollo",
     "stack": "Stack",
-    "metrics": "Cifras medidas"
+    "metrics": "Cifras medidas",
+    "tryIt": "Podés probarlo en vivo, sin instalar nada."
   },
   "stack": {
     "mobile": {

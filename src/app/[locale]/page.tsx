@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { useTranslations } from 'next-intl';
 import { getLocale } from 'next-intl/server';
+import { env } from '@/config/env';
 import { featuredMetrics } from '@/content/metrics';
 import { hasCv } from '@/content/profile';
 import { projectSlugs, publishedSlugs } from '@/content/projects';
@@ -22,14 +23,18 @@ export default function HomePage() {
   return (
     <>
       <h1 className="text-title font-semibold">{t('site.title')}</h1>
-      <p className="mt-block max-w-prose">{t('home.pitch')}</p>
+      <p className="mt-block max-w-prose">
+        {t('home.pitch')} {env.guiaUrl && t('home.tryIt')}
+      </p>
       <div className="mt-block flex flex-wrap gap-4">
-        <Link
-          href="/projects/guia#demo"
-          className="inline-flex min-h-touch items-center rounded-card bg-action px-4 text-on-action"
-        >
-          {t('home.demo')}
-        </Link>
+        {env.guiaUrl && (
+          <Link
+            href="/projects/guia#demo"
+            className="inline-flex min-h-touch items-center rounded-card bg-action px-4 text-on-action"
+          >
+            {t('home.demo')}
+          </Link>
+        )}
         {hasCv && (
           <Link href="/cv" className={secondary}>
             {t('cv.title')}

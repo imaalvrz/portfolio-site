@@ -21,5 +21,9 @@ export function languageUrls(path: string): Record<Locale, string> {
 
 export function alternates(locale: Locale, path: string): NonNullable<Metadata['alternates']> {
   const languages = languageUrls(path);
-  return { canonical: languages[locale], languages };
+  // Sin idioma en la URL, decide el navegador.
+  return {
+    canonical: languages[locale],
+    languages: { ...languages, 'x-default': `${siteUrl}${path || '/'}` },
+  };
 }

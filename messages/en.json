@@ -2,7 +2,7 @@
   "site": {
     "name": "Imanol Alvarez",
     "title": "React Native Developer · mobile apps with AI and their own backend",
-    "description": "Imanol Alvarez's portfolio: mobile apps with AI and their own backend, with a live demo.",
+    "description": "Imanol Alvarez's portfolio: mobile apps with AI and their own backend.",
     "otherLanguage": "Español"
   },
   "projects": {
@@ -40,12 +40,13 @@
     "home": "Back to home"
   },
   "home": {
-    "pitch": "I build the app, the AI and the backend. Try it live, with nothing to install.",
+    "pitch": "I build the app, the AI and the backend.",
     "demo": "View demo",
     "projects": "Projects",
     "inDevelopment": "In development",
     "stack": "Stack",
-    "metrics": "Measured results"
+    "metrics": "Measured results",
+    "tryIt": "Try it live, with nothing to install."
   },
   "stack": {
     "mobile": {

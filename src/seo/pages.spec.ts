@@ -1,12 +1,13 @@
 import { expect, it } from 'vitest';
-import { alternates, pagePaths } from './pages';
+import { alternates, pagePaths, siteUrl } from './pages';
 
 it('cada página se declara canónica en su idioma y enlaza al otro', () => {
   expect(alternates('es', '/projects/guia')).toEqual({
-    canonical: 'http://localhost:3001/es/projects/guia',
+    canonical: `${siteUrl}/es/projects/guia`,
     languages: {
-      es: 'http://localhost:3001/es/projects/guia',
-      en: 'http://localhost:3001/en/projects/guia',
+      es: `${siteUrl}/es/projects/guia`,
+      en: `${siteUrl}/en/projects/guia`,
+      'x-default': `${siteUrl}/projects/guia`,
     },
   });
 });

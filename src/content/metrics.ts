@@ -40,8 +40,8 @@ export const metrics = {
     date: '2026-12-15',
     commits: ['2874cf3'],
     caveat: {
-      es: 'Muestra chica: una sola pregunta mueve el resultado casi 6 puntos.',
-      en: 'Small sample: a single question moves the result by almost 6 points.',
+      es: 'Con el reranker activo; sin él, 7 de 17. Muestra chica: una pregunta mueve casi 6 puntos.',
+      en: 'With the reranker on; without it, 7 of 17. Small sample: one question moves it by almost 6 points.',
     },
   },
   'guia-false-abstention': {
@@ -52,6 +52,10 @@ export const metrics = {
     },
     date: '2026-12-15',
     commits: ['2874cf3'],
+    caveat: {
+      es: 'Con el reranker activo; sin él, 1 de 42.',
+      en: 'With the reranker on; without it, 1 of 42.',
+    },
   },
   'guia-supported-claims': {
     value: { es: '186 de 197', en: '186 of 197' },
@@ -59,8 +63,8 @@ export const metrics = {
     date: '2026-12-21',
     commits: ['5822672'],
     caveat: {
-      es: 'Las evalúa el mismo modelo que las escribe: puede ser optimista.',
-      en: 'Judged by the same model that writes them, so it may be optimistic.',
+      es: 'Las evalúa el mismo modelo que las escribe: puede ser optimista. Salen de 43 de 51 respuestas; las otras no traen citas.',
+      en: 'Judged by the same model that writes them, so it may be optimistic. From 43 of 51 answers; the rest carry no citations.',
     },
   },
   'guia-invalid-citations': {
@@ -82,8 +86,8 @@ export const metrics = {
     date: '2026-12-15',
     commits: ['5e7beb6', '5c55445'],
     caveat: {
-      es: '20 preguntas en producción, medidas en el servidor.',
-      en: '20 questions in production, measured on the server.',
+      es: '20 preguntas en producción, medidas en el servidor y sin fallback. Es anterior a la regla que pide respuestas breves.',
+      en: '20 questions in production, measured on the server, with no fallback. It predates the rule that asks for short answers.',
     },
   },
   'guia-cost': {
@@ -92,8 +96,8 @@ export const metrics = {
     date: '2026-12-15',
     commits: ['5e7beb6', '5c55445'],
     caveat: {
-      es: 'A precio de lista, y solo la generación de la respuesta.',
-      en: 'At list price, counting only answer generation.',
+      es: 'A precio de lista, y solo la generación: sin el reranking ni el embedding de la pregunta. Es anterior a la regla que pide respuestas breves.',
+      en: 'At list price, counting only generation: no reranking or question embedding. It predates the rule that asks for short answers.',
     },
   },
   'despacho-injection': {
@@ -105,8 +109,8 @@ export const metrics = {
     date: '2026-12-29',
     commits: ['5f1527a'],
     caveat: {
-      es: 'La primera corrida había dado 7 de 10.',
-      en: 'The first run had passed 7 of 10.',
+      es: 'Son casos propios. La primera corrida dio 7 de 10 (commit 5db70d2); después se corrigió el prompt.',
+      en: 'The cases are our own. The first run passed 7 of 10 (commit 5db70d2); the prompt was fixed afterwards.',
     },
   },
 } as const satisfies Record<string, Metric>;
