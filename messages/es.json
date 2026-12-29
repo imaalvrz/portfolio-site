@@ -77,10 +77,32 @@
   },
   "demo": {
     "title": "Demo en vivo",
-    "unavailable": "La demo todavía no está publicada."
+    "unavailable": "La demo todavía no está publicada.",
+    "start": "Probar demo",
+    "enter": "Entrar a la demo",
+    "retry": "Reintentar",
+    "quota": "Corre en planes gratuitos, con un cupo diario para la IA. Si se agota, la app te lo avisa y sigue funcionando con lo que ya tiene.",
+    "newTab": "Abrir la app en otra pestaña",
+    "video": "Video de {project}: el recorrido de la demo en 45 segundos",
+    "frame": {
+      "guia": "Demo de Guía"
+    },
+    "gate": {
+      "idle": "La app corre acá mismo, sin instalar nada.",
+      "preparing": "Preparando la demo…",
+      "waking": "Despertando el servidor (plan gratuito). Suele tardar menos de un minuto.",
+      "awake": "La demo está lista.",
+      "down": "La demo no está disponible en este momento.",
+      "offline": "No tenés conexión. Cuando vuelva, seguimos solos."
+    }
   },
   "project": {
     "links": "Más",
-    "code": "El código es privado: lo muestro en la entrevista."
+    "code": "El código es privado: lo muestro en la entrevista.",
+    "docs": {
+      "waking": "Documentación de la API: disponible cuando despierte el servidor.",
+      "down": "Documentación de la API: el servidor no responde en este momento.",
+      "ready": "Documentación de la API (OpenAPI)"
+    }
   }
 }

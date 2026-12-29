@@ -9,6 +9,9 @@
   --spacing-block: 16px;
   --spacing-section: 48px;
   --spacing-touch: 48px;
+  --spacing-phone: 390px;
+  --spacing-phone-tall: 780px;
+  --spacing-app-narrow: 85dvh;
 
   --font-sans: system-ui, sans-serif;
   --font-weight-semibold: 600;
