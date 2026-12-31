@@ -33,7 +33,13 @@ export function useServerState(): ServerState {
   return useSyncExternalStore(monitor.subscribe, monitor.getState, () => 'unknown');
 }
 
-export function useServerGate(): { state: GateState } & Pick<ServerGate, 'start' | 'enter'> {
+interface Gate extends Pick<ServerGate, 'start' | 'enter'> {
+  state: GateState;
+  // Con la demo ya abierta: vuelve a pasar por la compuerta, porque el servidor pudo dormirse.
+  restart: () => void;
+}
+
+export function useServerGate(): Gate {
   const [gate] = useState(() => createServerGate(monitor));
   const state = useSyncExternalStore(gate.subscribe, gate.getState, () => 'idle' as const);
 
@@ -45,5 +51,9 @@ export function useServerGate(): { state: GateState } & Pick<ServerGate, 'start'
     };
   }, [gate]);
 
-  return { state, start: gate.start, enter: gate.enter };
+  const restart = () => {
+    gate.reset();
+    gate.start();
+  };
+  return { state, start: gate.start, enter: gate.enter, restart };
 }

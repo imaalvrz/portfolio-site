@@ -46,7 +46,11 @@ export function DemoPanel({ slug, gate, children }: Props) {
     );
   }
   return (
-    <div ref={panel} tabIndex={-1} className="mt-block rounded-card bg-surface-raised p-4">
+    <div
+      ref={panel}
+      tabIndex={-1}
+      className="mt-block max-w-prose rounded-card bg-surface-raised p-4"
+    >
       <div role="status">
         <p>{t(`gate.${state}`)}</p>
       </div>
