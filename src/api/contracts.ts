@@ -27,7 +27,7 @@ const AuthTokensSchema = z.object({
   refreshExpiresAt: z.iso.datetime(),
 });
 
-// despacho/entry.ts, b6dd1cd; roles de despacho/roles.ts, 38c4d60.
+// despacho/entry.ts, fc61ddc; roles de despacho/roles.ts, 38c4d60.
 export const SandboxEntryResponseSchema = z.object({
   expiresAt: z.iso.datetime(),
   sessions: z
@@ -52,7 +52,7 @@ export const SandboxUnavailableErrorSchema = z.object({
   code: z.enum(['sandbox-full', 'sandbox-busy']),
 });
 
-// despacho/embed.ts, 0eae255. App → sitio y sitio → app.
+// despacho/embed.ts, c6c9b91. App → sitio y sitio → app.
 export const EmbedAppMessageSchema = z.object({
   type: z.enum(['despacho:ready', 'despacho:session-lost']),
 });
